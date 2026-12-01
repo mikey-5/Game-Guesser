@@ -1,0 +1,95 @@
+# Game Guesser
+
+A daily video game puzzle. Guess the mystery game in 10 tries using clues about
+its release year, genres, studio, Metacritic score, PEGI rating and cast. Hints
+unlock after guesses 5 and 8.
+
+Plain HTML, CSS and JavaScript: there is nothing to install or build, and no
+database server. [Node.js](https://nodejs.org) is only needed for the tools below.
+
+## Play it on your computer
+
+```powershell
+npm start
+```
+
+Then open <http://localhost:4173>.
+
+## Publish it for friends (GitHub Pages)
+
+1. Commit and push to the `main` branch.
+2. On GitHub, open the repository's **Settings > Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, then `main`
+   and `/ (root)`, and save.
+4. After a minute or two the game is at
+   `https://<your-username>.github.io/Game-Guesser/`.
+
+Free GitHub accounts need the repository to be public for this. Anyone who reads
+the files can work out the answers.
+
+If you publish later than planned, change `LAUNCH_DATE` in
+[js/config.js](js/config.js) so that day is puzzle #1. Do not change it after
+friends start playing.
+
+## How the daily game works
+
+- [data/schedule.json](data/schedule.json) lists one game per day, in a shuffled
+  order. Looking at it spoils future answers.
+- A new game starts at midnight in each player's local time.
+- After the last day the list repeats.
+- **Previous days** on the home menu lists every day since `LAUNCH_DATE`, so it
+  is empty on launch day.
+- Progress for each day is saved in the player's browser.
+
+## Add or change games
+
+Games live in [data/games.json](data/games.json), one per line:
+
+| Field | Meaning |
+|---|---|
+| `id` | unique, lower-case-with-dashes |
+| `title`, `aliases` | what players can type |
+| `year` | first release |
+| `genres` | 1 to 3 from the list in `js/config.js` |
+| `studio`, `parent` | developer, and its parent company or `null` |
+| `metacritic` | 1 to 100, or `null` for no score |
+| `pegi` | 3, 7, 12, 16, 18, or `null` for not rated |
+| `cast` | up to 5 names, `[]` for no voiced cast, `null` if not listed |
+| `hints` | `plot`, `gameplay`, `silly`, and `awards` (or `null`) |
+| `wikiTitle` | Wikipedia article title, used for checking |
+
+After editing:
+
+```powershell
+npm run validate
+```
+
+```powershell
+npm run check
+```
+
+```powershell
+npm run schedule
+```
+
+- `validate` catches missing fields and hints that give away the title.
+- `check` compares the data with Wikipedia and lists differences. Add game ids to
+  check only those, for example `node scripts/check-wikipedia.mjs hades`.
+- `schedule` adds new games to the end of the schedule, leaving past days alone.
+
+Do not remove or rename a game that is already in the schedule.
+
+See [docs/data-notes.md](docs/data-notes.md) for the rules behind the data and
+what is still unconfirmed.
+
+## Settings
+
+Yellow ranges, the number of guesses and when hints unlock are in
+[js/config.js](js/config.js). If you change them, update the How to Play text in
+[index.html](index.html) too.
+
+## Tests
+
+```powershell
+npm test
+```

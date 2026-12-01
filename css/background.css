@@ -1,0 +1,125 @@
+/* Synthwave sunset and perspective grid, drawn entirely in CSS. */
+.backdrop {
+  --horizon: 66%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    #07021a 0%,
+    #1b0942 38%,
+    #4a1260 58%,
+    #8a1f6a var(--horizon),
+    #0d0221 var(--horizon),
+    #0d0221 100%
+  );
+}
+
+/* Dims the scene so text and tiles stay readable. */
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 2, 18, 0.38);
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 40% 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 140px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 160px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 230px 190px, #ffd6f5, transparent),
+    radial-gradient(1px 1px at 280px 20px, #fff, transparent);
+  background-size: 310px 230px;
+  opacity: 0.6;
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--horizon) - 40px);
+  width: min(62vw, 360px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #ffe66d 5%, #ff8a3d 45%, #ff2a95 78%);
+  filter: drop-shadow(0 0 40px rgba(255, 60, 150, 0.55));
+  /* Horizontal slices that get thicker towards the bottom. */
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0 48%,
+    transparent 48% 49.5%,
+    #000 49.5% 57%,
+    transparent 57% 59.5%,
+    #000 59.5% 66%,
+    transparent 66% 69.5%,
+    #000 69.5% 75%,
+    transparent 75% 80%,
+    #000 80% 100%
+  );
+}
+
+.ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--horizon));
+  height: 11vh;
+  background: #16063a;
+  clip-path: polygon(
+    0 100%, 0 45%, 6% 60%, 13% 15%, 20% 65%, 26% 48%, 34% 100%,
+    66% 100%, 73% 52%, 79% 68%, 87% 8%, 93% 55%, 100% 30%, 100% 100%
+  );
+}
+
+.floor {
+  position: absolute;
+  top: var(--horizon);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  perspective: 220px;
+  perspective-origin: 50% 0;
+  background: #0d0221;
+  border-top: 2px solid #ff4fd8;
+  box-shadow: 0 -2px 18px rgba(255, 79, 216, 0.7);
+}
+
+/* Fades the far end of the grid into the horizon. */
+.floor::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: linear-gradient(to bottom, #3a0c52, transparent);
+}
+
+.grid {
+  position: absolute;
+  bottom: 0;
+  left: -450%;
+  width: 1000%;
+  height: 700%;
+  transform-origin: 50% 100%;
+  transform: rotateX(76deg);
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.65) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(255, 79, 216, 0.75) 2px, transparent 2px);
+  background-size: 64px 64px;
+  animation: drive 2.4s linear infinite;
+}
+
+@keyframes drive {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid {
+    animation: none;
+  }
+}
