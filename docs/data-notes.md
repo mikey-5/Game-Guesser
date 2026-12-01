@@ -37,6 +37,33 @@ the exact claim.
 | Ico, Shadow of the Colossus, Persona 5, Prey, SoulCalibur | usual studio name | a team or branch name | Same studio |
 | A Short Hike, Tetris, Return of the Obra Dinn, Papers, Please | creator or company | no developer match | Formatting |
 
+## Added since that check
+
+**Grand Theft Auto VI** (checked 1 December 2026, no differences). Its
+Metacritic score of 99 is only days old and may change. It has no awards hint.
+
+**40 more games** from series that were missing (sports, mobile and online,
+strategy, shooters, Nintendo, anime fighting and recent releases), checked the
+same day. Differences left in place:
+
+| Game | Ours | Source says | Why |
+|---|---|---|---|
+| FIFA 23 | EA Canada | EA Vancouver | Same studio, matching other entries |
+| Medal of Honor: Allied Assault, RollerCoaster Tycoon | studio name | list formatting or console port studio | Original developer |
+| RollerCoaster Tycoon, Yoshi's Island | No score | re-release or port score | Original version rule |
+| Quake | 94 | not read by the script | Confirmed by eye in the article |
+
+12 of them have no PEGI rating on Wikidata. Roblox's PEGI rating (7) is the one
+most likely to be out of date, so check it at pegi.info.
+
+## Pictures
+
+Checked by eye on 1 December 2026, including those for the 40 added games: every
+logo, actor photo and cover. Some covers are the game's wordmark, as shown on Wikipedia. About a
+quarter of actors have no openly licensed photo and show initials; studios with
+no logo show their name. A studio that was renamed or closed may show the logo of
+the article Wikipedia redirects to.
+
 ## PEGI ratings with nothing to compare against
 
 49 games have no PEGI entry on Wikidata, so their ratings are unchecked. Run the

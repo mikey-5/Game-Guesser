@@ -96,6 +96,39 @@ export function validate(games, schedule) {
   return errors;
 }
 
+const IMAGE_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
+const PAGE_HOSTS = ['en.wikipedia.org', 'commons.wikimedia.org'];
+
+function isFrom(link, hosts) {
+  try {
+    const url = new URL(link);
+    return url.protocol === 'https:' && hosts.includes(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+// Every picture must belong to something in the game list and come from Wikimedia.
+export function validateImages(images, games) {
+  const errors = [];
+  const known = {
+    covers: new Set(games.map((game) => game.id)),
+    logos: new Set(games.map((game) => game.studio)),
+    faces: new Set(games.flatMap((game) => game.cast ?? [])),
+  };
+  for (const [section, keys] of Object.entries(known)) {
+    for (const [key, entry] of Object.entries(images[section] ?? {})) {
+      const fail = (message) => errors.push(`images ${section} "${key}": ${message}`);
+      if (!keys.has(key)) fail('not used by any game');
+      if (!isFrom(entry.url, IMAGE_HOSTS)) fail('link is not a Wikimedia image');
+      if (!isFrom(entry.page, PAGE_HOSTS)) fail('source page is not on Wikimedia');
+      // Openly licensed photos must say which licence applies.
+      if (section === 'faces' && !entry.licence) fail('missing licence');
+    }
+  }
+  return errors;
+}
+
 export function readData(name) {
   const path = fileURLToPath(new URL(`../data/${name}`, import.meta.url));
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
@@ -103,7 +136,9 @@ export function readData(name) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const games = readData('games.json');
-  const errors = validate(games, readData('schedule.json'));
+  const errors = validate(games, readData('schedule.json')).concat(
+    validateImages(readData('images.json') ?? {}, games),
+  );
   if (errors.length) {
     console.error(errors.join('\n'));
     console.error(`\n${errors.length} problem(s) found.`);

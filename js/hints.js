@@ -22,6 +22,11 @@ export function guessesUntilNext(guessCount) {
   return next === undefined ? null : next - guessCount;
 }
 
+// The choice pops up on its own only straight after the guess that unlocks it.
+export function shouldOfferHint(guessCount, { over, optionCount }) {
+  return !over && optionCount > 0 && HINT_UNLOCKS.includes(guessCount);
+}
+
 // The first cast member the player has not already turned green.
 export function unrevealedCast(answer, guessedGames) {
   const seen = new Set(guessedGames.flatMap((game) => game.cast ?? []));

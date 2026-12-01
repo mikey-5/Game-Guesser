@@ -1,8 +1,8 @@
 # Game Guesser
 
 A daily video game puzzle. Guess the mystery game in 10 tries using clues about
-its release year, genres, studio, Metacritic score, PEGI rating and cast. Hints
-unlock after guesses 5 and 8.
+its release year, genres, studio, Metacritic score, PEGI rating and cast. A hint
+choice pops up after guesses 5 and 8.
 
 Plain HTML, CSS and JavaScript: there is nothing to install or build, and no
 database server. [Node.js](https://nodejs.org) is only needed for the tools below.
@@ -77,7 +77,37 @@ npm run schedule
   check only those, for example `node scripts/check-wikipedia.mjs hades`.
 - `schedule` adds new games to the end of the schedule, leaving past days alone.
 
+New games join the end of the schedule. To have one come up within the next 30
+days instead, give its id (the date is not shown):
+
+```powershell
+node scripts/make-schedule.mjs --soon grand-theft-auto-vi
+```
+
+Publish within a day of doing this, so that no day players have already had
+changes.
+
 Do not remove or rename a game that is already in the schedule.
+
+## Pictures
+
+Covers, studio logos and actor photos are linked from Wikipedia and Wikimedia
+Commons; no image files are stored here. After adding games or cast names, run:
+
+```powershell
+npm run images
+```
+
+This rewrites [data/images.json](data/images.json). To fix or remove a picture,
+edit [data/image-overrides.json](data/image-overrides.json) and run it again:
+under `covers` (by game id), `logos` (by studio) or `faces` (by actor), give a
+`"File:..."` name from Wikipedia, or `null` for no picture. `studioArticles`
+points a studio at a differently named article.
+
+**Rights:** actor photos are openly licensed and credited under **Image
+credits**. Game covers and many logos belong to their owners. Wikipedia's right
+to show them does not extend to this site, so remove any picture an owner asks
+you to.
 
 See [docs/data-notes.md](docs/data-notes.md) for the rules behind the data and
 what is still unconfirmed.

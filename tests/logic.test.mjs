@@ -8,11 +8,17 @@ import {
   dateForPuzzle,
   pastPuzzleNumbers,
 } from '../js/daily.js';
-import { availableCount, guessesUntilNext, hintOptions, revealHint } from '../js/hints.js';
+import {
+  availableCount,
+  guessesUntilNext,
+  hintOptions,
+  revealHint,
+  shouldOfferHint,
+} from '../js/hints.js';
 import { searchGames } from '../js/search.js';
 import { loadProgress, saveProgress, puzzleState } from '../js/storage.js';
 import { shareText } from '../js/share.js';
-import { extendSchedule } from '../scripts/make-schedule.mjs';
+import { extendSchedule, moveSoon } from '../scripts/make-schedule.mjs';
 
 const game = (overrides = {}) => ({
   id: 'answer',
@@ -115,6 +121,19 @@ test('adding games never changes days already played', () => {
   assert.deepEqual(extendSchedule(['a', 'b'], ['a', 'b', 'c'], 1), ['a', 'b', 'c']);
 });
 
+test('a game can be moved into the coming month without touching played days', () => {
+  const schedule = Array.from({ length: 60 }, (_, i) => `g${i + 1}`);
+  const today = 10;
+  for (const pick of [() => 0, (count) => count - 1]) {
+    const next = moveSoon(schedule, 'g60', today, pick);
+    const number = next.indexOf('g60') + 1;
+    assert.ok(number >= today + 2 && number <= today + 30, `day ${number}`);
+    assert.deepEqual(next.slice(0, today + 1), schedule.slice(0, today + 1));
+    assert.deepEqual([...next].sort(), [...schedule].sort());
+  }
+  assert.throws(() => moveSoon(schedule, 'g3', today), /not coming up/);
+});
+
 test('hints unlock after guesses 5 and 8 and an unused one is kept', () => {
   assert.equal(availableCount(4, []), 0);
   assert.equal(availableCount(5, []), 1);
@@ -123,6 +142,14 @@ test('hints unlock after guesses 5 and 8 and an unused one is kept', () => {
   assert.equal(guessesUntilNext(0), 5);
   assert.equal(guessesUntilNext(6), 2);
   assert.equal(guessesUntilNext(8), null);
+});
+
+test('the hint choice pops up only on the guess that unlocks it', () => {
+  const open = { over: false, optionCount: 3 };
+  const offered = [1, 4, 5, 6, 7, 8, 9].filter((count) => shouldOfferHint(count, open));
+  assert.deepEqual(offered, [5, 8]);
+  assert.equal(shouldOfferHint(5, { over: true, optionCount: 3 }), false);
+  assert.equal(shouldOfferHint(8, { over: false, optionCount: 0 }), false);
 });
 
 test('hint choices skip used and empty ones', () => {

@@ -12,12 +12,22 @@ import {
   guessesUntilNext,
   hintOptions,
   revealHint,
+  shouldOfferHint,
   unlockedCount,
 } from './hints.js';
 import { searchGames } from './search.js';
 import { loadProgress, saveProgress, puzzleState } from './storage.js';
 import { shareText } from './share.js';
-import { el, guessCard, hintItem, progressBar, dayRow } from './ui.js';
+import {
+  el,
+  guessCard,
+  hintItem,
+  progressBar,
+  dayRow,
+  suggestionContents,
+  creditSections,
+} from './ui.js';
+import { setImages } from './images.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -33,6 +43,7 @@ let progress;
 let suggestions = [];
 let highlighted = 0;
 let countdownTimer;
+let hintTimer;
 // Fixed when the page loads, so a game in progress keeps its date.
 const today = localDateKey();
 const todayNumber = puzzleNumber(today);
@@ -58,6 +69,7 @@ function puzzle(number) {
 }
 
 function show(view) {
+  clearTimeout(hintTimer);
   for (const name of ['home', 'archive', 'game']) $(name).hidden = view !== name;
   $('home-button').hidden = view === 'home';
   window.scrollTo(0, 0);
@@ -233,7 +245,7 @@ function updateSuggestions() {
   if (!input.value.trim()) return closeSuggestions();
   suggestions = searchGames(games, input.value, progress.guesses);
   const items = suggestions.map((game, index) => {
-    const item = el('li', { id: `option-${index}`, textContent: game.title });
+    const item = el('li', { id: `option-${index}` }, ...suggestionContents(game));
     item.setAttribute('role', 'option');
     item.addEventListener('click', () => makeGuess(game));
     return item;
@@ -256,6 +268,7 @@ function reloadIfStale() {
 
 function makeGuess(game) {
   if (reloadIfStale() || isOver() || progress.guesses.includes(game.id)) return;
+  clearTimeout(hintTimer);
   progress.guesses.push(game.id);
   saveProgress(progress);
   input.value = '';
@@ -265,6 +278,20 @@ function makeGuess(game) {
     input.blur();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  offerHint();
+}
+
+function offerHint() {
+  const optionCount = hintOptions(answer, guessedGames(), progress.hints).length;
+  if (!shouldOfferHint(progress.guesses.length, { over: isOver(), optionCount })) return;
+  // Lets the new result card finish flipping first.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  hintTimer = setTimeout(
+    () => {
+      if (!document.querySelector('dialog[open]')) openHintDialog();
+    },
+    still ? 600 : 1700,
+  );
 }
 
 function openHintDialog() {
@@ -291,6 +318,10 @@ function listen() {
     $(id).addEventListener('click', () => $('help-dialog').showModal());
   }
   $('hint-button').addEventListener('click', openHintDialog);
+  $('credits-button').addEventListener('click', () => {
+    $('credits-list').replaceChildren(...creditSections(games));
+    $('credits-dialog').showModal();
+  });
 
   $('give-up-button').addEventListener('click', () => {
     $('give-up-dialog').returnValue = '';
@@ -298,6 +329,7 @@ function listen() {
   });
   $('give-up-dialog').addEventListener('close', () => {
     if ($('give-up-dialog').returnValue !== 'confirm') return;
+    clearTimeout(hintTimer);
     progress.gaveUp = true;
     saveProgress(progress);
     closeSuggestions();
@@ -345,10 +377,16 @@ async function loadJson(path) {
 
 async function start() {
   $('date').textContent = formatDate(new Date());
-  const [gameList, days] = await Promise.all([
+  const [gameList, days, images] = await Promise.all([
     loadJson('data/games.json'),
     loadJson('data/schedule.json'),
+    // The game is still playable without pictures.
+    loadJson('data/images.json').catch((error) => {
+      console.warn(error);
+      return {};
+    }),
   ]);
+  setImages(images);
   games = gameList;
   schedule = days;
   byId = new Map(games.map((game) => [game.id, game]));

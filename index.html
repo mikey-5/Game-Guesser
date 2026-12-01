@@ -37,6 +37,7 @@
         <button class="play" id="play-button" type="button" disabled>▶ PLAY</button>
         <button class="menu-button" id="archive-button" type="button" disabled>Previous days</button>
         <button class="menu-button" id="how-button" type="button">How to play</button>
+        <button class="link-button" id="credits-button" type="button">Image credits</button>
       </nav>
     </section>
 
@@ -89,7 +90,7 @@
       <dt>PEGI</dt><dd>Age rating. Yellow if one step away.</dd>
       <dt>Cast</dt><dd>Some of the voice and performance actors. Each shared actor turns green. "No voiced cast" is green when the answer has none either. "Cast not listed" means we have no names for that game.</dd>
     </dl>
-    <p>A hint unlocks after guess 5 and another after guess 8. You choose which kind.</p>
+    <p>A hint pops up after guess 5 and another after guess 8. You choose which kind, or skip it and take it later.</p>
   </dialog>
 
   <dialog id="hint-dialog">
@@ -99,6 +100,19 @@
     <h2>Pick a hint</h2>
     <p>Choose one. You can't swap it afterwards.</p>
     <div class="choices" id="hint-choices"></div>
+    <form method="dialog" class="decline">
+      <button class="pill">No thanks</button>
+      <small>You can still take it later with <strong>Get hint</strong>.</small>
+    </form>
+  </dialog>
+
+  <dialog id="credits-dialog">
+    <form method="dialog">
+      <button class="close" aria-label="Close">✕</button>
+    </form>
+    <h2>Image credits</h2>
+    <p>Pictures are loaded from Wikipedia and Wikimedia Commons. Game covers and many logos belong to their owners. Each name links to the picture's source and licence.</p>
+    <div class="credits" id="credits-list"></div>
   </dialog>
 
   <dialog id="give-up-dialog">
