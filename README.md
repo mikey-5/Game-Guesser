@@ -125,6 +125,13 @@ opt-in because it uses more graphics power. To add a theme, list it in
 [js/themes.js](js/themes.js) and style `html[data-theme='<id>']` in
 [css/background.css](css/background.css).
 
+## Updates reaching players
+
+For a few minutes after a publish, a browser can hold a mix of old and new
+files. [js/update-check.js](js/update-check.js) notices when the files a page
+loaded differ from the published ones and asks the player to refresh. Add any new
+page, style or script file to its `APP_FILES` list; a test fails if you forget.
+
 ## Tests
 
 ```powershell
