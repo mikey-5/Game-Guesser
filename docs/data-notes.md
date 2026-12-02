@@ -56,6 +56,11 @@ same day. Differences left in place:
 12 of them have no PEGI rating on Wikidata. Roblox's PEGI rating (7) is the one
 most likely to be out of date, so check it at pegi.info.
 
+**Blue Prince, Peak and Star Wars Episode I: Racer** (added 2 December 2026) had
+no differences from Wikipedia. Blue Prince's PEGI 3 comes from shop listings and
+Peak's PEGI 7 is **unconfirmed**, so check both at pegi.info. Blue Prince's cast
+is not listed.
+
 ## Pictures
 
 Checked by eye on 1 December 2026, including those for the 40 added games: every
