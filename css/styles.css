@@ -66,8 +66,20 @@ button:disabled {
   font-weight: 800;
 }
 
-.icon-button.help {
-  margin-left: auto;
+/* Pushes the background and help buttons to the right. */
+.icon-button.theme {
+  margin: 0 8px 0 auto;
+}
+
+.choices button small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.choices button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
 }
 
 .notice {

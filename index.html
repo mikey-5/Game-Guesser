@@ -12,18 +12,25 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="css/background.css">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Applies the saved background before anything is drawn.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('game-guesser:theme') || 'synthwave';
+    } catch (error) {}
+  </script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
     <div class="stars"></div>
     <div class="sun"></div>
     <div class="ridge"></div>
-    <div class="floor"><div class="grid"></div></div>
+    <div class="floor"><canvas class="grid" id="grid"></canvas></div>
   </div>
 
   <header class="topbar">
     <button class="icon-button" id="home-button" type="button" aria-label="Home" hidden>⌂</button>
-    <button class="icon-button help" id="help-button" type="button" aria-label="How to play">?</button>
+    <button class="icon-button theme" id="theme-button" type="button" aria-label="Change background" title="Change background">🎨</button>
+    <button class="icon-button" id="help-button" type="button" aria-label="How to play">?</button>
   </header>
 
   <main>
@@ -91,6 +98,15 @@
       <dt>Cast</dt><dd>Some of the voice and performance actors. Each shared actor turns green. "No voiced cast" is green when the answer has none either. "Cast not listed" means we have no names for that game.</dd>
     </dl>
     <p>A hint pops up after guess 5 and another after guess 8. You choose which kind, or skip it and take it later.</p>
+  </dialog>
+
+  <dialog id="theme-dialog">
+    <form method="dialog">
+      <button class="close" aria-label="Close">✕</button>
+    </form>
+    <h2>Background</h2>
+    <p>Pick the look you like. It's remembered on this device.</p>
+    <div class="choices" id="theme-choices"></div>
   </dialog>
 
   <dialog id="hint-dialog">

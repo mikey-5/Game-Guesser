@@ -1,8 +1,12 @@
-/* Synthwave sunset and perspective grid, drawn entirely in CSS. */
+/* Backgrounds, one per theme in js/themes.js. Synthwave is the default: a
+   sunset drawn in CSS above a grid drawn by js/background.js. */
 .backdrop {
   --horizon: 66%;
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  /* Tall enough that phone toolbars sliding away leave no gap or jump. */
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   background: linear-gradient(
@@ -82,8 +86,6 @@
   bottom: 0;
   left: 0;
   overflow: hidden;
-  perspective: 220px;
-  perspective-origin: 50% 0;
   background: #0d0221;
   border-top: 2px solid #ff4fd8;
   box-shadow: 0 -2px 18px rgba(255, 79, 216, 0.7);
@@ -99,27 +101,21 @@
 
 .grid {
   position: absolute;
-  bottom: 0;
-  left: -450%;
-  width: 1000%;
-  height: 700%;
-  transform-origin: 50% 100%;
-  transform: rotateX(76deg);
-  background-image:
-    linear-gradient(to right, rgba(0, 229, 255, 0.65) 2px, transparent 2px),
-    linear-gradient(to bottom, rgba(255, 79, 216, 0.75) 2px, transparent 2px);
-  background-size: 64px 64px;
-  animation: drive 2.4s linear infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-@keyframes drive {
-  to {
-    background-position: 0 64px;
-  }
+/* Plain */
+html[data-theme='plain'] .backdrop {
+  background: radial-gradient(ellipse 120% 80% at 50% 0%, #18233f, #0a0f1d 70%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .grid {
-    animation: none;
-  }
+html[data-theme='plain'] .backdrop::after,
+html[data-theme='plain'] .backdrop > * {
+  display: none;
+}
+
+html[data-theme='plain'] body {
+  background: #0a0f1d;
 }

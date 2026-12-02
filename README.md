@@ -118,6 +118,13 @@ Yellow ranges, the number of guesses and when hints unlock are in
 [js/config.js](js/config.js). If you change them, update the How to Play text in
 [index.html](index.html) too.
 
+## Background themes
+
+Players pick a background with the 🎨 button. The default stands still; motion is
+opt-in because it uses more graphics power. To add a theme, list it in
+[js/themes.js](js/themes.js) and style `html[data-theme='<id>']` in
+[css/background.css](css/background.css).
+
 ## Tests
 
 ```powershell

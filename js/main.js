@@ -28,6 +28,8 @@ import {
   creditSections,
 } from './ui.js';
 import { setImages } from './images.js';
+import { createGrid } from './background.js';
+import { THEMES, themeById, loadTheme, saveTheme } from './themes.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -398,6 +400,41 @@ async function start() {
   $('archive-button').disabled = false;
 }
 
+// The background works even if the game data fails to load.
+function setUpThemes() {
+  const grid = createGrid($('grid'));
+  let current = loadTheme();
+  const apply = () => {
+    document.documentElement.dataset.theme = current;
+    grid.setMode(themeById(current).grid);
+  };
+
+  const showChoices = () => {
+    const buttons = THEMES.map(({ id, label, description }) => {
+      const button = el(
+        'button',
+        { type: 'button', className: 'pill' },
+        label,
+        el('small', { textContent: description }),
+      );
+      button.setAttribute('aria-pressed', String(id === current));
+      button.addEventListener('click', () => {
+        current = id;
+        saveTheme(id);
+        apply();
+        $('theme-dialog').close();
+      });
+      return button;
+    });
+    $('theme-choices').replaceChildren(...buttons);
+    $('theme-dialog').showModal();
+  };
+
+  $('theme-button').addEventListener('click', showChoices);
+  apply();
+}
+
+setUpThemes();
 start().catch((error) => {
   console.error(error);
   $('notice').textContent = "Today's game could not be loaded. Please refresh the page.";
