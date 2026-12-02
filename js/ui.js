@@ -151,8 +151,9 @@ export function creditSections(games) {
 
 const STATE_LABELS = { new: 'Play', playing: 'In progress', won: 'Won', lost: 'Missed' };
 
-// One row of the previous days list. It never names or pictures the answer.
-export function dayRow({ number, date, state, guesses }, onOpen) {
+// One row of the previous days or practice list. It never names or pictures the
+// answer.
+export function dayRow({ title, detail, state, guesses }, onOpen) {
   const label = state === 'won' ? `Won in ${guesses}` : STATE_LABELS[state];
   const button = el(
     'button',
@@ -160,8 +161,8 @@ export function dayRow({ number, date, state, guesses }, onOpen) {
     el(
       'span',
       {},
-      el('strong', { textContent: date }),
-      el('small', { textContent: `Puzzle #${number}` }),
+      el('strong', { textContent: title }),
+      el('small', { textContent: detail }),
     ),
     el('span', { className: `badge ${state}`, textContent: label }),
   );

@@ -19,11 +19,11 @@ export function shareRow(guess, answer) {
     .join('');
 }
 
-export function shareText({ number, guessedGames, answer, won, hintsUsed, url }) {
+export function shareText({ label, guessedGames, answer, won, hintsUsed, url }) {
   const score = won ? guessedGames.length : 'X';
   const hints = hintsUsed ? ` ${'💡'.repeat(hintsUsed)}` : '';
   return [
-    `${SITE_NAME} #${number} ${score}/${MAX_GUESSES}${hints}`,
+    `${SITE_NAME} ${label} ${score}/${MAX_GUESSES}${hints}`,
     ...guessedGames.map((guess) => shareRow(guess, answer)),
     url,
   ].join('\n');

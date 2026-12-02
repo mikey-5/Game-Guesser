@@ -220,7 +220,11 @@ button:disabled {
   font-weight: 700;
 }
 
-/* Previous days */
+/* Previous days and practice lists */
+.archive .archive-empty {
+  margin-top: 0;
+}
+
 .archive h2 {
   margin: 0 0 18px;
   font-family: var(--pixel);

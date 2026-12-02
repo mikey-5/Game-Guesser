@@ -41,6 +41,13 @@ friends start playing.
   is empty on launch day.
 - Progress for each day is saved in the player's browser.
 
+## Practice games
+
+**Practice** on the home menu offers the games listed in
+[data/practice.json](data/practice.json), playable any time and any number of
+times. Opening that file spoils them. They were chosen from far down the daily
+schedule; to remove the section, empty the list to `[]`.
+
 ## Add or change games
 
 Games live in [data/games.json](data/games.json), one per line:

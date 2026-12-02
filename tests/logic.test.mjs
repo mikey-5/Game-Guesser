@@ -218,7 +218,7 @@ test('earlier puzzles are listed newest first with their dates', () => {
 test('share text shows score, hints and squares without naming the answer', () => {
   const answer = game();
   const text = shareText({
-    number: 7,
+    label: '#7',
     guessedGames: [answer],
     answer,
     won: true,

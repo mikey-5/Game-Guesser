@@ -16,7 +16,8 @@ import {
   unlockedCount,
 } from './hints.js';
 import { searchGames } from './search.js';
-import { loadProgress, saveProgress, puzzleState } from './storage.js';
+import { loadProgress, saveProgress, puzzleState, emptyProgress } from './storage.js';
+import { practiceId, practiceSlot, practiceSlots } from './practice.js';
 import { shareText } from './share.js';
 import {
   el,
@@ -37,7 +38,8 @@ const list = $('suggestions');
 let games = [];
 let byId = new Map();
 let schedule = [];
-// The puzzle on screen: today's, or an earlier day's.
+let practice = [];
+// The puzzle on screen: today's, an earlier day's, or a practice game.
 let answer;
 let progress;
 let suggestions = [];
@@ -53,6 +55,7 @@ const state = () => puzzleState(progress, MAX_GUESSES);
 const isWon = () => state() === 'won';
 const isOver = () => state() === 'won' || state() === 'lost';
 const isToday = () => progress.number === todayNumber;
+const isPractice = () => practiceSlot(progress.number) !== null;
 
 const formatDate = (date) =>
   date.toLocaleDateString('en-GB', {
@@ -68,9 +71,15 @@ function puzzle(number) {
   return game ? { answer: game, progress: loadProgress(number, game.id) } : null;
 }
 
+// The same for a practice game.
+function practiceGame(slot) {
+  const game = byId.get(practice[slot - 1]);
+  return game ? { answer: game, progress: loadProgress(practiceId(slot), game.id) } : null;
+}
+
 function show(view) {
   clearTimeout(hintTimer);
-  for (const name of ['home', 'archive', 'game']) $(name).hidden = view !== name;
+  for (const name of ['home', 'archive', 'practice', 'game']) $(name).hidden = view !== name;
   $('home-button').hidden = view === 'home';
   window.scrollTo(0, 0);
 }
@@ -90,8 +99,8 @@ function showArchive() {
     .map(({ number, saved }) =>
       dayRow(
         {
-          number,
-          date: formatDate(dateForPuzzle(number)),
+          title: formatDate(dateForPuzzle(number)),
+          detail: `Puzzle #${number}`,
           state: puzzleState(saved.progress, MAX_GUESSES),
           guesses: saved.progress.guesses.length,
         },
@@ -104,12 +113,43 @@ function showArchive() {
   $('archive-title').focus();
 }
 
+function showPractice() {
+  if (reloadIfStale()) return;
+  const rows = practiceSlots(practice)
+    .map((slot) => ({ slot, saved: practiceGame(slot) }))
+    .filter(({ saved }) => saved)
+    .map(({ slot, saved }) =>
+      dayRow(
+        {
+          title: `Practice ${slot}`,
+          detail: 'Just for practice',
+          state: puzzleState(saved.progress, MAX_GUESSES),
+          guesses: saved.progress.guesses.length,
+        },
+        () => openPractice(slot),
+      ),
+    );
+  $('practice-list').replaceChildren(...rows);
+  show('practice');
+  $('practice-title').focus();
+}
+
 function openPuzzle(number) {
   if (reloadIfStale()) return;
-  ({ answer, progress } = puzzle(number));
+  const day = number === todayNumber ? "Today's game" : formatDate(dateForPuzzle(number));
+  enterGame(puzzle(number), `${day} · #${number}`);
+}
+
+function openPractice(slot) {
+  if (reloadIfStale()) return;
+  enterGame(practiceGame(slot), `Practice ${slot} of ${practice.length}`);
+}
+
+function enterGame(saved, label) {
+  ({ answer, progress } = saved);
   input.value = '';
   closeSuggestions();
-  $('puzzle-label').textContent = `${isToday() ? "Today's game" : formatDate(dateForPuzzle(number))} · #${number}`;
+  $('puzzle-label').textContent = label;
   render();
   show('game');
   if (!isOver()) input.focus();
@@ -176,9 +216,18 @@ function renderResult(over) {
   const more = el('button', {
     type: 'button',
     className: 'menu-button',
-    textContent: 'Previous days',
+    textContent: isPractice() ? 'Practice games' : 'Previous days',
   });
-  more.addEventListener('click', showArchive);
+  more.addEventListener('click', isPractice() ? showPractice : showArchive);
+  const again = isPractice()
+    ? el('button', { type: 'button', className: 'menu-button', textContent: 'Play again' })
+    : null;
+  again?.addEventListener('click', () => {
+    progress = emptyProgress(progress.number, answer.id);
+    saveProgress(progress);
+    render();
+    input.focus();
+  });
 
   panel.className = won ? 'result won' : 'result';
   const parts = [
@@ -191,7 +240,7 @@ function renderResult(over) {
           : 'The game was',
     }),
     el('p', { className: 'answer', textContent: answer.title }),
-    el('div', { className: 'result-actions' }, share, more),
+    el('div', { className: 'result-actions' }, share, again, more),
     countdown,
     // A winning guess already shows these details in the list below.
     won ? null : guessCard(answer, answer),
@@ -204,8 +253,9 @@ function renderResult(over) {
 }
 
 async function copyResult(button, won) {
+  const slot = practiceSlot(progress.number);
   const text = shareText({
-    number: progress.number,
+    label: slot ? `Practice ${slot}` : `#${progress.number}`,
     guessedGames: guessedGames(),
     answer,
     won,
@@ -313,6 +363,7 @@ function openHintDialog() {
 function listen() {
   $('play-button').addEventListener('click', () => openPuzzle(todayNumber));
   $('archive-button').addEventListener('click', showArchive);
+  $('practice-button').addEventListener('click', showPractice);
   $('home-button').addEventListener('click', showHome);
   for (const id of ['help-button', 'how-button']) {
     $(id).addEventListener('click', () => $('help-dialog').showModal());
@@ -377,7 +428,7 @@ async function loadJson(path) {
 
 async function start() {
   $('date').textContent = formatDate(new Date());
-  const [gameList, days, images] = await Promise.all([
+  const [gameList, days, images, practiceList] = await Promise.all([
     loadJson('data/games.json'),
     loadJson('data/schedule.json'),
     // The game is still playable without pictures.
@@ -385,8 +436,14 @@ async function start() {
       console.warn(error);
       return {};
     }),
+    // Nor does the daily game depend on the practice list.
+    loadJson('data/practice.json').catch((error) => {
+      console.warn(error);
+      return [];
+    }),
   ]);
   setImages(images);
+  practice = practiceList;
   games = gameList;
   schedule = days;
   byId = new Map(games.map((game) => [game.id, game]));
@@ -396,6 +453,7 @@ async function start() {
   showHome();
   $('play-button').disabled = false;
   $('archive-button').disabled = false;
+  $('practice-button').disabled = practice.length === 0;
 }
 
 start().catch((error) => {

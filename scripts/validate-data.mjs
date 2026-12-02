@@ -129,6 +129,14 @@ export function validateImages(images, games) {
   return errors;
 }
 
+// Practice games must be different games that exist.
+export function validatePractice(practice, games) {
+  const known = new Set(games.map((game) => game.id));
+  const errors = practice.filter((id) => !known.has(id)).map((id) => `practice: unknown id ${id}`);
+  if (new Set(practice).size !== practice.length) errors.push('practice: contains repeats');
+  return errors;
+}
+
 export function readData(name) {
   const path = fileURLToPath(new URL(`../data/${name}`, import.meta.url));
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
@@ -138,6 +146,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const games = readData('games.json');
   const errors = validate(games, readData('schedule.json')).concat(
     validateImages(readData('images.json') ?? {}, games),
+    validatePractice(readData('practice.json') ?? [], games),
   );
   if (errors.length) {
     console.error(errors.join('\n'));

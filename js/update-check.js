@@ -14,6 +14,7 @@ export const APP_FILES = [
   'js/hints.js',
   'js/images.js',
   'js/main.js',
+  'js/practice.js',
   'js/search.js',
   'js/share.js',
   'js/storage.js',

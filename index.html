@@ -42,6 +42,7 @@
       <p class="tagline">Guess the video game in 10 tries or less</p>
       <nav class="menu" aria-label="Main menu">
         <button class="play" id="play-button" type="button" disabled>▶ PLAY</button>
+        <button class="menu-button" id="practice-button" type="button" disabled>Practice</button>
         <button class="menu-button" id="archive-button" type="button" disabled>Previous days</button>
         <button class="menu-button" id="how-button" type="button">How to play</button>
         <button class="link-button" id="credits-button" type="button">Image credits</button>
@@ -52,6 +53,12 @@
       <h2 tabindex="-1" id="archive-title">Previous days</h2>
       <p class="archive-empty" id="archive-empty">No earlier games yet. Come back tomorrow and today's game will be here.</p>
       <ul class="days" id="days"></ul>
+    </section>
+
+    <section class="archive" id="practice" hidden>
+      <h2 tabindex="-1" id="practice-title">Practice</h2>
+      <p class="archive-empty">Seven games to practise on whenever you like. They don't affect your daily puzzles.</p>
+      <ul class="days" id="practice-list"></ul>
     </section>
 
     <section class="game" id="game" hidden>
@@ -82,7 +89,7 @@
       <button class="close" aria-label="Close">✕</button>
     </form>
     <h2>How to play</h2>
-    <p>Find the mystery video game in <strong>10 guesses</strong>. Type a title and pick it from the list. A new game appears every day at midnight. Missed one? Play it from <strong>Previous days</strong> on the home menu.</p>
+    <p>Find the mystery video game in <strong>10 guesses</strong>. Type a title and pick it from the list. A new game appears every day at midnight. Missed one? Play it from <strong>Previous days</strong> on the home menu. Want a warm-up? Try <strong>Practice</strong>.</p>
     <ul class="legend">
       <li><span class="swatch green"></span><strong>Green:</strong> exact match.</li>
       <li><span class="swatch yellow"></span><strong>Yellow:</strong> close.</li>
@@ -133,7 +140,7 @@
 
   <dialog id="give-up-dialog">
     <h2>Give up?</h2>
-    <p>Today's answer will be revealed and you can't keep guessing.</p>
+    <p>The answer will be revealed and you can't keep guessing.</p>
     <form method="dialog" class="actions">
       <button class="pill" value="cancel">Keep playing</button>
       <button class="pill danger" value="confirm">Reveal answer</button>
