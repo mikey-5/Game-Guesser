@@ -73,3 +73,21 @@ the article Wikipedia redirects to.
 
 49 games have no PEGI entry on Wikidata, so their ratings are unchecked. Run the
 check script to list them.
+
+**103 more games** (added 2 December 2026): mostly fighting, Nintendo and
+Pokémon, racing, Souls-likes, action RPGs and big releases from 2008 onwards.
+No indie or mobile games. Checked against Wikipedia the same day. Where the
+article lists several platform scores, one of those is used. PEGI ratings were
+matched to Wikidata where it had one. Differences left in place:
+
+| Game | Ours | Source says | Why |
+|---|---|---|---|
+| Dishonored 2 | Arkane Studios | Arkane Lyon | Same studio, matching Dishonored |
+| Tekken Tag Tournament 2 | Bandai Namco Studios | Namco Bandai Games | Same company, matching other entries |
+| God of War III | T.C. Carson | not named in the article | Spacing of the name; he voices Kratos |
+| Spore | 84 | no score in the article | **Unconfirmed** |
+| Stellar Blade, Xenoblade Chronicles 3 | cover set by hand | check script does not read their infobox | Fixed in `data/image-overrides.json` |
+
+32 of them have no PEGI rating on Wikidata, and those ratings come from memory.
+The ones most likely to be out of date are Assassin's Creed Origins, Jedi:
+Survivor, Tekken 7 and Mirror's Edge, so **check them at pegi.info**.
