@@ -15,6 +15,7 @@ export const APP_FILES = [
   'js/dialogs.js',
   'js/hints.js',
   'js/images.js',
+  'js/logo-look.js',
   'js/main.js',
   'js/practice.js',
   'js/search.js',

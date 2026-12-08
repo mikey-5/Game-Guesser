@@ -58,29 +58,24 @@ button:disabled {
 }
 
 .icon-button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-  font-weight: 800;
-}
-
-/* The way back to the menu: bold, filled and easy to spot and tap. */
-.icon-button.home {
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
   padding: 0;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  background: linear-gradient(135deg, #00e5ff, #7c4dff);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 229, 255, 0.45);
-  color: #fff;
+  border-radius: 50%;
+  background: var(--button-fill);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 16px var(--button-glow);
+  color: var(--button-ink, #fff);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.icon-button.home svg {
+/* The three round buttons at the top share one bold, glowing look. */
+.icon-button svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
@@ -88,14 +83,35 @@ button:disabled {
   stroke-linejoin: round;
 }
 
-.icon-button.home:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 22px rgba(0, 229, 255, 0.7);
+.icon-button svg .dot {
+  fill: currentColor;
+  stroke: none;
 }
 
-.icon-button.home:active {
+.icon-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 22px var(--button-glow);
+}
+
+.icon-button:active {
   transform: translateY(1px);
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 10px var(--button-glow);
+}
+
+.icon-button.home {
+  --button-fill: linear-gradient(135deg, #00e5ff, #7c4dff);
+  --button-glow: rgba(0, 229, 255, 0.55);
+}
+
+.icon-button.theme {
+  --button-fill: linear-gradient(135deg, #ff4fd8, #7c4dff);
+  --button-glow: rgba(255, 79, 216, 0.55);
+}
+
+.icon-button.help {
+  --button-fill: linear-gradient(135deg, #ffe66d, #ff9f1c);
+  --button-glow: rgba(255, 180, 40, 0.6);
+  --button-ink: #1a0b2e;
 }
 
 /* Pushes the background and help buttons to the right. */
@@ -140,7 +156,7 @@ button:disabled {
 }
 
 /* Home */
-.home {
+section.home {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -693,16 +709,32 @@ button:disabled {
 }
 
 /* Logos are often dark, so they sit on a light backing. */
+/* Each logo gets a backing that hugs it: light for dark logos, dark for bright
+   ones. It stays invisible until the logo has been looked at, so nothing jumps. */
 .logo-plate {
-  width: min(100%, 170px);
+  display: inline-flex;
+  max-width: 100%;
   height: 46px;
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.logo-plate.pending {
+  visibility: hidden;
+}
+
+.logo-plate.on-light {
   background: #fff;
 }
 
+.logo-plate.on-dark {
+  background: #120a2e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
 .logo-plate img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: 100%;
   object-fit: contain;
 }

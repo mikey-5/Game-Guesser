@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { gridRows } from '../js/background.js';
 import { THEMES, THEME_KEY, themeById, loadTheme, saveTheme } from '../js/themes.js';
 
 const memory = () => {
@@ -29,17 +28,9 @@ test('themes without a grid have their own style, and the page reads the same ke
   assert.ok(read('../index.html').includes(`'${THEME_KEY}'`));
 });
 
-test('nothing animates unless the player asks for it', () => {
+test('nothing animates: only the still synthwave has a grid, and it is the default', () => {
   assert.equal(THEMES[0].grid, 'still');
   assert.equal(themeById('unknown').grid, 'still');
-  assert.equal(themeById('synthwave-moving').grid, 'moving');
-});
-
-test('grid rows stay on the floor and move without jumping when the cycle restarts', () => {
-  const start = gridRows(300, 0);
-  assert.ok(start.every((y) => y > 0 && y <= 300));
-  assert.ok(start.every((y, i) => i === 0 || y < start[i - 1]), 'nearest first');
-  const end = gridRows(300, 0.9999);
-  assert.ok(Math.abs(end[0] - 300) < 0.1, 'front row leaves at the bottom');
-  assert.ok(Math.abs(end[1] - start[0]) < 0.1, 'next row takes its place');
+  assert.ok(THEMES.every(({ grid }) => grid === 'still' || grid === null));
+  assert.ok(!THEMES.some(({ id }) => id.includes('moving')));
 });

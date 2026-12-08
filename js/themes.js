@@ -1,18 +1,12 @@
-// Background themes. `grid` says how the floor grid is drawn: 'still',
-// 'moving', or null for themes without one. A theme without a grid needs its own
-// html[data-theme='<id>'] style in css/background.css.
+// Background themes. `grid` is 'still' for the synthwave floor grid, or null for
+// themes without one. A theme without a grid needs its own
+// html[data-theme='<id>'] style in css/themes.css or css/background.css.
 export const THEMES = [
   {
     id: 'synthwave',
     label: 'Synthwave',
     description: 'Neon sunset and grid, standing still',
     grid: 'still',
-  },
-  {
-    id: 'synthwave-moving',
-    label: 'Synthwave in motion',
-    description: 'The grid scrolls. Uses more graphics power',
-    grid: 'moving',
   },
   { id: 'plain', label: 'Plain', description: 'Calm dark blue, the lightest choice', grid: null },
   {
@@ -29,8 +23,8 @@ export const THEMES = [
   },
   {
     id: 'neon-coast',
-    label: 'Sunny Coast',
-    description: 'Pastel towers, palms, turquoise water and a dock',
+    label: 'Sunshine Collage',
+    description: 'Sunset palms and a patchwork of bright city scenes',
     grid: null,
   },
   {
@@ -42,7 +36,13 @@ export const THEMES = [
   {
     id: 'golden-ruins',
     label: 'Golden Ruins',
-    description: 'Broken arches, golden light and drifting embers',
+    description: 'A glowing golden ring over misty ruins',
+    grid: null,
+  },
+  {
+    id: 'arcade-night',
+    label: 'Arcade Night',
+    description: 'A row of glowing cabinets on a neon carpet',
     grid: null,
   },
 ];

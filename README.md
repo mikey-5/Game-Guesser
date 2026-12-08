@@ -137,12 +137,11 @@ Yellow ranges, the number of guesses and when hints unlock are in
 
 ## Background themes
 
-Players pick a background with the 🎨 button. The default stands still; motion is
-opt-in because it uses more graphics power. Every other theme is a static picture
-made of gradients and small inline SVGs in [css/themes.css](css/themes.css), with no
-animation and nothing loaded from other sites.
+Players pick a background with the 🎨 button. Nothing moves: the default is a still
+synthwave grid, and every other theme is a static picture made of gradients and small
+inline SVGs in [css/themes.css](css/themes.css), with nothing loaded from other sites.
 
-The five scenes are inspired by a mood, not copied from any game or brand: no
+The scenes are inspired by a mood, not copied from any game or brand: no
 logos, characters, artwork, fonts or game names. Keep to that when adding more.
 
 To add a theme, list it in [js/themes.js](js/themes.js) and style
