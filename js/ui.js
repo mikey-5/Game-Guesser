@@ -79,11 +79,6 @@ export function guessCard(guess, answer, fresh = false) {
         el('div', { className: 'chips' }, ...result.genres.map((g) => chip(g.name, g.status))),
         el(
           'div',
-          { className: 'chips platforms', ariaLabel: 'Launch platforms' },
-          ...result.platforms.map((p) => chip(p.name, p.status)),
-        ),
-        el(
-          'div',
           { className: 'tiles' },
           tile('Year', guess.year, result.year),
           tile('Metacritic', guess.metacritic ?? 'No score', result.metacritic),
@@ -99,6 +94,12 @@ export function guessCard(guess, answer, fresh = false) {
         picture: logo(guess.studio),
       }),
       tile('Series', guess.series ?? 'Standalone', result.series, { extraClass: 'series' }),
+    ),
+    el(
+      'div',
+      { className: 'box platforms-box' },
+      el('span', { className: 'label', textContent: 'Platforms' }),
+      el('div', { className: 'chips' }, ...result.platforms.map((p) => chip(p.name, p.status))),
     ),
     el(
       'div',

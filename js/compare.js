@@ -35,10 +35,10 @@ function castStatus(guess, answer) {
   return isSilent(answer) ? GREEN : GRAY;
 }
 
-// Two games share a series only when both are in one; two standalone games do not.
+// Games match when they are in the same series, or when neither is in one: two
+// standalone games agree that the answer is not part of a series.
 function compareSeries(guess, answer) {
-  const same = guess.series !== null && guess.series === answer.series;
-  return { value: guess.series, status: same ? GREEN : GRAY };
+  return { value: guess.series, status: guess.series === answer.series ? GREEN : GRAY };
 }
 
 function compareStudio(guess, answer) {

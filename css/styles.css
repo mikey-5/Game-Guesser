@@ -615,14 +615,32 @@ button:disabled {
   line-height: 1.25;
 }
 
-/* Launch platforms are a little smaller than genres. */
-.chips.platforms {
-  margin-top: -2px;
+/* Launch platforms sit in a box of their own, across the full width. */
+.box.platforms-box {
+  margin-top: 6px;
+  padding: 9px 10px 10px;
+  border-radius: 8px;
+  background: var(--tile);
+  text-align: center;
 }
 
-.chips.platforms .chip {
-  padding: 3px 9px;
-  font-size: 12px;
+.box.platforms-box .label {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.box.platforms-box .chips {
+  justify-content: center;
+  margin: 0;
+}
+
+.box.platforms-box .chip {
+  background-clip: padding-box;
+}
+
+/* Chips sitting on the box need an edge so gray ones don't vanish into it. */
+.box.platforms-box .chip.gray {
+  background: rgba(12, 6, 32, 0.55);
 }
 
 /* Pictures */

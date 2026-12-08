@@ -105,12 +105,12 @@ test('platforms are marked one by one, and green only when shared', () => {
   assert.equal(summariseList(['PC'], ['PlayStation', 'PC']), 'yellow');
 });
 
-test('a series matches only when both games belong to the same one', () => {
+test('a series matches when both games share one, or both are standalone', () => {
   assert.equal(compareGames(game({ id: 'x' }), game()).series.status, 'green');
   assert.equal(compareGames(game({ id: 'x', series: 'Other' }), game()).series.status, 'gray');
   assert.equal(compareGames(game({ id: 'x', series: null }), game()).series.status, 'gray');
   const alone = compareGames(game({ id: 'x', series: null }), game({ series: null }));
-  assert.equal(alone.series.status, 'gray', 'two standalone games do not match');
+  assert.equal(alone.series.status, 'green', 'two standalone games match');
 });
 
 test('list summary for the share grid', () => {
