@@ -6,6 +6,7 @@
 //   add --fresh to ignore downloaded copies
 import { normalise } from '../js/search.js';
 import { readData } from './validate-data.mjs';
+import { propose } from './fetch-categories.mjs';
 import {
   WIKIDATA,
   actorTitles,
@@ -66,6 +67,15 @@ function checkGame(game, pages, item) {
   if (!normalise(developer).includes(normalise(game.studio))) {
     const shown = developer.replace(/\[\[|\]\]|\{\{|\}\}|'''|\n/g, ' ').replace(/\s+/g, ' ').trim();
     problems.push(`studio: ours "${game.studio}", article "${shown.slice(0, 140)}"`);
+  }
+
+  const categories = propose(page.text);
+  if (categories) {
+    const unlisted = game.platforms.filter((name) => !categories.listed.includes(name));
+    if (unlisted.length) problems.push(`platforms not in the article's list: ${unlisted.join(', ')}`);
+    if (categories.series && game.series && categories.series !== game.series) {
+      problems.push(`series: ours "${game.series}", article "${categories.series}"`);
+    }
   }
 
   const scores = reviewScores(page.text);

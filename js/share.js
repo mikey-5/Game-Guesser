@@ -3,13 +3,15 @@ import { compareGames, summariseList, GREEN, YELLOW, GRAY } from './compare.js';
 
 const SQUARES = { [GREEN]: '🟩', [YELLOW]: '🟨', [GRAY]: '⬛' };
 
-// Squares in order: year, genre, studio, Metacritic, PEGI, cast.
+// Squares in order: year, genre, platforms, studio, series, Metacritic, PEGI, cast.
 export function shareRow(guess, answer) {
   const result = compareGames(guess, answer);
   return [
     result.year.status,
     summariseList(guess.genres, answer.genres),
+    summariseList(guess.platforms, answer.platforms),
     result.studio.status,
+    result.series.status,
     result.metacritic.status,
     result.pegi.status,
     // The winning guess is all green even if its cast is not listed.

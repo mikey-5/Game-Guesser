@@ -35,6 +35,12 @@ function castStatus(guess, answer) {
   return isSilent(answer) ? GREEN : GRAY;
 }
 
+// Two games share a series only when both are in one; two standalone games do not.
+function compareSeries(guess, answer) {
+  const same = guess.series !== null && guess.series === answer.series;
+  return { value: guess.series, status: same ? GREEN : GRAY };
+}
+
 function compareStudio(guess, answer) {
   let status = GRAY;
   if (guess.studio === answer.studio) status = GREEN;
@@ -48,6 +54,8 @@ export function compareGames(guess, answer) {
     year: compareNumber(guess.year, answer.year, (a, b) => Math.abs(a - b) <= YEAR_CLOSE),
     genres: compareList(guess.genres, answer.genres),
     studio: compareStudio(guess, answer),
+    platforms: compareList(guess.platforms, answer.platforms),
+    series: compareSeries(guess, answer),
     metacritic: compareNumber(
       guess.metacritic,
       answer.metacritic,

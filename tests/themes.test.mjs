@@ -22,7 +22,7 @@ test('the chosen background is remembered and unknown ones are ignored', () => {
 
 test('themes without a grid have their own style, and the page reads the same key', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
-  const css = read('../css/background.css');
+  const css = read('../css/background.css') + read('../css/themes.css');
   for (const { id, grid } of THEMES) {
     if (!grid) assert.ok(css.includes(`data-theme='${id}'`), id);
   }

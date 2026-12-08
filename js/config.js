@@ -16,6 +16,9 @@ export const SCORE_CLOSE = 5;
 
 export const PEGI_LEVELS = [3, 7, 12, 16, 18];
 
+// Launch platforms are grouped into families, in the order they are shown.
+export const PLATFORMS = ['PlayStation', 'Xbox', 'Nintendo', 'PC', 'Sega', 'Mobile', 'Arcade', 'Other'];
+
 export const GENRES = [
   'Action',
   'Adventure',

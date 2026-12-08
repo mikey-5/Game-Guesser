@@ -28,9 +28,16 @@ function choiceButton({ id, label, description }) {
   button.type = 'button';
   button.className = 'pill';
   button.setAttribute('aria-pressed', String(id === current));
+  button.classList.add('theme-card');
+  const preview = document.createElement('span');
+  preview.className = 'theme-preview';
+  preview.dataset.preview = id;
+  preview.setAttribute('aria-hidden', 'true');
+  const name = document.createElement('strong');
+  name.textContent = label;
   const detail = document.createElement('small');
   detail.textContent = description;
-  button.append(label, detail);
+  button.append(preview, name, detail);
   button.addEventListener('click', () => {
     current = id;
     saveTheme(id);

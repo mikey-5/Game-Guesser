@@ -1,7 +1,7 @@
 // Checks data/games.json and data/schedule.json for mistakes.
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { GENRES, PEGI_LEVELS } from '../js/config.js';
+import { GENRES, PEGI_LEVELS, PLATFORMS } from '../js/config.js';
 import { normalise } from '../js/search.js';
 
 // Everyday words that give nothing away when a hint repeats them from a title.
@@ -62,6 +62,18 @@ export function validate(games, schedule) {
       fail('metacritic must be 1-100 or null');
     }
     if (game.pegi !== null && !PEGI_LEVELS.includes(game.pegi)) fail('bad PEGI rating');
+
+    if (!Array.isArray(game.platforms) || game.platforms.length < 1 || game.platforms.length > 6) {
+      fail('needs 1 to 6 launch platforms');
+    } else {
+      for (const platform of game.platforms) {
+        if (!PLATFORMS.includes(platform)) fail(`unknown platform ${platform}`);
+      }
+      if (new Set(game.platforms).size !== game.platforms.length) fail('repeated platform');
+      const inOrder = [...game.platforms].sort((a, b) => PLATFORMS.indexOf(a) - PLATFORMS.indexOf(b));
+      if (inOrder.join() !== game.platforms.join()) fail(`platforms out of order: ${inOrder.join(', ')}`);
+    }
+    if (game.series !== null && !isText(game.series)) fail('series must be text or null');
 
     if (game.cast !== null) {
       if (!Array.isArray(game.cast) || game.cast.length > 5) {

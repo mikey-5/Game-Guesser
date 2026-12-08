@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="css/background.css">
+  <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     // Applies the saved background before anything is drawn.
@@ -28,7 +29,12 @@
   </div>
 
   <header class="topbar">
-    <button class="icon-button" id="home-button" type="button" aria-label="Home" hidden>⌂</button>
+    <button class="icon-button home" id="home-button" type="button" aria-label="Home" title="Home" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M3.5 11.2 12 3.8l8.5 7.4" />
+        <path d="M5.8 9.8V20h4.4v-5.6h3.6V20h4.4V9.8" />
+      </svg>
+    </button>
     <button class="icon-button theme" id="theme-button" type="button" aria-label="Change background" title="Change background">🎨</button>
     <button class="icon-button" id="help-button" type="button" aria-label="How to play">?</button>
   </header>
@@ -99,7 +105,9 @@
     <dl>
       <dt>Year</dt><dd>First release. Yellow within 3 years.</dd>
       <dt>Genres</dt><dd>Each genre the answer shares turns green.</dd>
+      <dt>Platforms</dt><dd>The kinds of system it launched on (PlayStation, Xbox, Nintendo, PC and more). Each one you share turns green. Later ports and remasters don't count.</dd>
       <dt>Studio</dt><dd>Main developer. Yellow if both studios have the same parent company.</dd>
+      <dt>Series</dt><dd>The series or franchise it belongs to. Green when both games are in the same one. "Standalone" never matches.</dd>
       <dt>Metacritic</dt><dd>Critic score for the original version. Yellow within 5 points.</dd>
       <dt>PEGI</dt><dd>Age rating. Yellow if one step away.</dd>
       <dt>Cast</dt><dd>Some of the voice and performance actors. Each shared actor turns green. "No voiced cast" is green when the answer has none either. "Cast not listed" means we have no names for that game.</dd>
@@ -113,7 +121,7 @@
     </form>
     <h2>Background</h2>
     <p>Pick the look you like. It's remembered on this device.</p>
-    <div class="choices" id="theme-choices"></div>
+    <div class="choices themes" id="theme-choices"></div>
   </dialog>
 
   <dialog id="hint-dialog">
@@ -151,6 +159,7 @@
   <!-- Separate scripts, so that a fault in one cannot stop the others. -->
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/theme-picker.js"></script>
+  <script type="module" src="js/dialogs.js"></script>
   <script type="module" src="js/update-check.js"></script>
 </body>
 </html>

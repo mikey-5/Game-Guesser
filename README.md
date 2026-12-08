@@ -58,12 +58,22 @@ Games live in [data/games.json](data/games.json), one per line:
 | `title`, `aliases` | what players can type |
 | `year` | first release |
 | `genres` | 1 to 3 from the list in `js/config.js` |
+| `platforms` | 1 or more launch platform families from `js/config.js` (PlayStation, Xbox, Nintendo, PC, Sega, Mobile, Arcade, Other), in that order |
+| `series` | the series or franchise name, or `null` for a standalone game |
 | `studio`, `parent` | developer, and its parent company or `null` |
 | `metacritic` | 1 to 100, or `null` for no score |
 | `pegi` | 3, 7, 12, 16, 18, or `null` for not rated |
 | `cast` | up to 5 names, `[]` for no voiced cast, `null` if not listed |
 | `hints` | `plot`, `gameplay`, `silly`, and `awards` (or `null`) |
 | `wikiTitle` | Wikipedia article title, used for checking |
+
+Platforms and series can be proposed from Wikipedia for any game that lacks them. Read the result, because infoboxes also list later ports; "launch" means released in the same calendar year as the first release:
+
+```powershell
+node scripts/fetch-categories.mjs
+```
+
+Add `--apply` to write them into the data file.
 
 After editing:
 
@@ -128,9 +138,18 @@ Yellow ranges, the number of guesses and when hints unlock are in
 ## Background themes
 
 Players pick a background with the 🎨 button. The default stands still; motion is
-opt-in because it uses more graphics power. To add a theme, list it in
-[js/themes.js](js/themes.js) and style `html[data-theme='<id>']` in
-[css/background.css](css/background.css).
+opt-in because it uses more graphics power. Every other theme is a static picture
+made of gradients and small inline SVGs in [css/themes.css](css/themes.css), with no
+animation and nothing loaded from other sites.
+
+The five scenes are inspired by a mood, not copied from any game or brand: no
+logos, characters, artwork, fonts or game names. Keep to that when adding more.
+
+To add a theme, list it in [js/themes.js](js/themes.js) and style
+`html[data-theme='<id>']` (and the matching `.theme-preview[data-preview='<id>']`
+in the picker) in [css/themes.css](css/themes.css).
+
+Clicking anywhere outside a pop-up box closes it ([js/dialogs.js](js/dialogs.js)).
 
 ## Updates reaching players
 

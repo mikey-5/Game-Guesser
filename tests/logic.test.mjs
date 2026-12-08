@@ -26,6 +26,8 @@ const game = (overrides = {}) => ({
   aliases: [],
   year: 2015,
   genres: ['Action', 'RPG'],
+  platforms: ['PlayStation', 'PC'],
+  series: 'Series S',
   studio: 'Studio A',
   parent: 'Parent P',
   metacritic: 90,
@@ -95,6 +97,20 @@ test('an unlisted cast never matches and never counts as silent', () => {
   assert.deepEqual(compareGames(game(), unlisted).cast.map((c) => c.status), ['gray', 'gray']);
   assert.equal(summariseList(null, null), 'gray');
   assert.ok(!hintOptions(unlisted, [unlisted], []).some((o) => o.type === 'cast'));
+});
+
+test('platforms are marked one by one, and green only when shared', () => {
+  const result = compareGames(game({ platforms: ['Xbox', 'PC'] }), game());
+  assert.deepEqual(result.platforms.map((p) => [p.name, p.status]), [['Xbox', 'gray'], ['PC', 'green']]);
+  assert.equal(summariseList(['PC'], ['PlayStation', 'PC']), 'yellow');
+});
+
+test('a series matches only when both games belong to the same one', () => {
+  assert.equal(compareGames(game({ id: 'x' }), game()).series.status, 'green');
+  assert.equal(compareGames(game({ id: 'x', series: 'Other' }), game()).series.status, 'gray');
+  assert.equal(compareGames(game({ id: 'x', series: null }), game()).series.status, 'gray');
+  const alone = compareGames(game({ id: 'x', series: null }), game({ series: null }));
+  assert.equal(alone.series.status, 'gray', 'two standalone games do not match');
 });
 
 test('list summary for the share grid', () => {
@@ -225,5 +241,5 @@ test('share text shows score, hints and squares without naming the answer', () =
     hintsUsed: 1,
     url: 'https://example.test/',
   });
-  assert.equal(text, 'Game Guesser #7 1/10 💡\n🟩🟩🟩🟩🟩🟩\nhttps://example.test/');
+  assert.equal(text, 'Game Guesser #7 1/10 💡\n🟩🟩🟩🟩🟩🟩🟩🟩\nhttps://example.test/');
 });

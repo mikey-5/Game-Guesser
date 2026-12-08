@@ -61,6 +61,35 @@ no differences from Wikipedia. Blue Prince's PEGI 3 comes from shop listings and
 Peak's PEGI 7 is **unconfirmed**, so check both at pegi.info. Blue Prince's cast
 is not listed.
 
+**39 more games** (added 8 December 2026): racing, superhero and a mix of RPG,
+strategy, indie and classic games. Checked against Wikipedia the same day, with
+no differences beyond these. PEGI ratings with no Wikidata entry are from memory
+and worth checking at pegi.info: WipEout 2097, Project Gotham Racing 2,
+TrackMania Nations Forever, Dead by Daylight, Dave the Diver, Final Fantasy
+Tactics, Chrono Cross, Street Fighter III: 3rd Strike, XCOM 2 and Marvel's Avengers.
+
+| Game | Ours | Source says | Why |
+|---|---|---|---|
+| TrackMania Nations Forever | 2008 | 2006 | Forever is the 2008 release of Nations |
+| Mega Man X, Super Mario RPG, Crazy Taxi | No score | port or remake scores | Original version rule |
+| Diablo IV | Blizzard Entertainment | named teams | Same studio |
+
+## Platforms and series (added 8 December 2026)
+
+**Platforms** are the families a game launched on, meaning released in the same
+calendar year as its first release, so a Switch port two years later does not
+count. They were proposed from Wikipedia, then every game was read through and
+about 70 were corrected by hand. Games first released as early access or on
+long-forgotten computers can be debatable (Tetris is "Other").
+
+**Series** is the franchise name. It follows Wikipedia, tidied so related games
+agree (Super Mario RPG sits with Super Mario) and with a few added by hand where
+a series is obvious but Wikipedia's box is empty (Elden Ring, Hades, Death
+Stranding). Spin-offs keep their own names, so Mario Kart and Super Mario do not
+match. The Wikipedia check lists four differences left on purpose: Nier: Automata
+("Nier", not Drakengard), Super Mario RPG ("Super Mario"), Yoshi's Island
+("Yoshi") and Tetris (platform "Other").
+
 ## Pictures
 
 Checked by eye on 1 December 2026, including those for the 40 added games: every

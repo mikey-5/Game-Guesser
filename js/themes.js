@@ -15,6 +15,36 @@ export const THEMES = [
     grid: 'moving',
   },
   { id: 'plain', label: 'Plain', description: 'Calm dark blue, the lightest choice', grid: null },
+  {
+    id: 'seventies',
+    label: 'Seventies Stripes',
+    description: 'Warm olive, halftone dots and looping stripes',
+    grid: null,
+  },
+  {
+    id: 'retro-pad',
+    label: 'Retro Pad',
+    description: 'Indigo with outlined circle, cross, square and triangle',
+    grid: null,
+  },
+  {
+    id: 'neon-coast',
+    label: 'Sunny Coast',
+    description: 'Pastel towers, palms, turquoise water and a dock',
+    grid: null,
+  },
+  {
+    id: 'pixel-plains',
+    label: '8-bit Plains',
+    description: 'Pixel clouds, green hills and brick ground',
+    grid: null,
+  },
+  {
+    id: 'golden-ruins',
+    label: 'Golden Ruins',
+    description: 'Broken arches, golden light and drifting embers',
+    grid: null,
+  },
 ];
 
 // index.html reads this key too, so the right background shows straight away.

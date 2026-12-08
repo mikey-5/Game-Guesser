@@ -66,6 +66,38 @@ button:disabled {
   font-weight: 800;
 }
 
+/* The way back to the menu: bold, filled and easy to spot and tap. */
+.icon-button.home {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #00e5ff, #7c4dff);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 229, 255, 0.45);
+  color: #fff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.icon-button.home svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button.home:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 22px rgba(0, 229, 255, 0.7);
+}
+
+.icon-button.home:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
 /* Pushes the background and help buttons to the right. */
 .icon-button.theme {
   margin: 0 8px 0 auto;
@@ -75,6 +107,23 @@ button:disabled {
   display: block;
   color: var(--muted);
   font-weight: 400;
+}
+
+/* The background picker shows the themes as small cards, two to a row. */
+.choices.themes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choices.themes .theme-card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.choices.themes .theme-card small {
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .choices button[aria-pressed='true'] {
@@ -554,6 +603,26 @@ button:disabled {
 
 .tile.studio {
   gap: 5px;
+}
+
+/* Studio and Series sit side by side under the cover and details. */
+.tiles.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tile.series .value {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+/* Launch platforms are a little smaller than genres. */
+.chips.platforms {
+  margin-top: -2px;
+}
+
+.chips.platforms .chip {
+  padding: 3px 9px;
+  font-size: 12px;
 }
 
 /* Pictures */

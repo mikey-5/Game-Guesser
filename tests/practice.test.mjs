@@ -23,7 +23,7 @@ test('practice progress never overwrites a daily puzzle', () => {
 
 test('a shared practice result says it was practice', () => {
   const answer = {
-    id: 'a', year: 2000, genres: ['Action'], studio: 'S', parent: null,
+    id: 'a', year: 2000, genres: ['Action'], platforms: ['PC'], series: null, studio: 'S', parent: null,
     metacritic: 80, pegi: 12, cast: [],
   };
   const text = shareText({
